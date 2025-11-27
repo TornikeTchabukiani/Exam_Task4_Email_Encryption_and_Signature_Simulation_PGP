@@ -1,0 +1,65 @@
+SIGNATURE VERIFICATION EXPLANATION
+===================================
+
+What is a Digital Signature?
+-----------------------------
+A digital signature is a cryptographic mechanism that proves:
+1. AUTHENTICITY - The message came from the claimed sender (Alice)
+2. INTEGRITY - The message has not been altered since it was signed
+3. NON-REPUDIATION - The sender cannot deny sending the message
+
+How PGP Signatures Work:
+------------------------
+1. Alice creates a hash (fingerprint) of the message
+2. Alice encrypts this hash with her PRIVATE key - This is the signature
+3. Bob decrypts the signature with Alice PUBLIC key - Gets the hash
+4. Bob creates his own hash of the received message
+5. If both hashes match - Signature is valid!
+
+The Mathematics:
+----------------
+- Private Key: Used to SIGN (only Alice has this)
+- Public Key: Used to VERIFY (everyone can have this)
+- If verification succeeds, only Alice private key could have created that 
+signature
+
+Security Properties:
+-------------------
+- Only Alice can create valid signatures (she has the private key)
+- Anyone can verify signatures (using Alice public key)
+- Any tampering breaks the signature (hash will not match)
+- Timestamps prevent replay attacks
+
+Verification Process in This Demo:
+----------------------------------
+SIGNATURE VERIFIED SUCCESSFULLY
+
+gpg: encrypted with rsa2048 key, ID 652219A1609FAA89, created 2025-11-27
+      "Bob Smith <bob@company.com>"
+gpg: Signature made Thu Nov 27 21:45:15 2025 +04
+gpg:                using RSA key 6AEFBF7C8442C9F4A2B7C1DF790E1D6252F6DDD1
+gpg: Good signature from "Alice Johnson <alice@company.com>" [ultimate]
+
+Key Components:
+--------------
+1. Signer: alice@company.com
+2. Signature Algorithm: RSA-2048
+3. Hash Algorithm: SHA-256 (typically)
+4. Creation Time: Embedded in signature
+5. Key Fingerprint: Unique identifier for Alice key
+
+Trust Model:
+-----------
+In a production environment:
+- Bob would verify Alice public key fingerprint through a secure channel
+- Organizations often use a PKI (Public Key Infrastructure)
+- Web of Trust: Mutual key signing by trusted parties
+
+Why This Matters:
+----------------
+Even if an attacker intercepts the encrypted message:
+- They cannot decrypt it (need Bob private key)
+- They cannot forge Alice signature (need Alice private key)
+- Any modification will break the signature validation
+
+This demonstrates end-to-end encryption with authentication!

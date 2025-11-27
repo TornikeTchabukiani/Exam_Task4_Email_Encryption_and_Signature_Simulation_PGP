@@ -1,0 +1,5 @@
+gpg: encrypted with rsa2048 key, ID 652219A1609FAA89, created 2025-11-27
+      "Bob Smith <bob@company.com>"
+gpg: Signature made Thu Nov 27 21:45:15 2025 +04
+gpg:                using RSA key 6AEFBF7C8442C9F4A2B7C1DF790E1D6252F6DDD1
+gpg: Good signature from "Alice Johnson <alice@company.com>" [ultimate]

@@ -1,0 +1,22 @@
+CONFIDENTIAL COMPANY MESSAGE
+
+From: Alice Johnson, Security Team
+To: Bob Smith, Engineering Team
+Date: $(date)
+Subject: Quarterly Security Review Results
+
+Dear Bob,
+
+This message contains sensitive information regarding our Q4 security 
+audit.
+
+Key Findings:
+- All systems passed penetration testing
+- Zero critical vulnerabilities detected
+- Recommended: Update firewall rules by end of month
+
+Please acknowledge receipt and schedule a follow-up meeting.
+
+Best regards,
+Alice Johnson
+Security Operations Manager
